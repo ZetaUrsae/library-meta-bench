@@ -1,0 +1,47 @@
+input:
+  csv: data/sample/cornell_sample_equal_ddc_100_plus5fields.csv
+
+model:
+  # Note: the 2026-06-18 run below used qwen3.6-flash for failed rows, which were
+  # backfilled with qwen3.6-flash-2026-04-16. Output files retain the original
+  # "qwen3.6-flash" name for downstream continuity. See the backfill_note in
+  # data/aliyun_bailian_20260618/ddc_prediction_summary.md before re-running.
+  models:
+    - qwen3.6-plus
+    - qwen3.6-flash-2026-04-16
+    - qwen3.6-max-preview
+    - deepseek-v4-pro
+    - deepseek-v4-flash
+  temperature: 0.0
+  # Explicitly off: qwen3.5/3.6 series enable thinking by default and would
+  # otherwise spend extra completion tokens on reasoning content.
+  enable_thinking: false
+  # Increase retries to smooth transient API failures.
+  retries: 3
+
+prediction:
+  # Parallel API workers. Lower value is usually more stable for mixed models.
+  # The code supports concurrency; 1 is kept here deliberately for stable re-runs.
+  max_concurrency: 1
+  # Print one heartbeat line every N seconds during long runs.
+  progress_heartbeat_seconds: 30
+  # Optional (defaults shown). Resume reads the per-combo JSONL checkpoints and
+  # skips record_ids already completed, so an interrupted run does not re-spend tokens.
+  # Checkpoints are isolated per run: <checkpoint_dir>/<run_id>/<model>__<variant>.jsonl.
+  # resume: false
+  # resume_run_id: 20261202_155256  # optional; omit to use the latest run directory
+  # checkpoint_dir: data/aliyun_bailian_20260618/checkpoints
+  # manifest_file: run_manifest.json
+  # Token usage (prompt/completion/total) is written to every output row and to the
+  # manifest, so free-tier quota can be tracked without re-running.
+
+  # Variant code legend (fields are mapped in code automatically):
+  # T = title
+  # A = abstract
+  # S = subjects_650
+  # P = publisher
+  variant_codes:
+    - T+P
+    - T+A
+    - T+S
+    - T

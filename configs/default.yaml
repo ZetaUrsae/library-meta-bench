@@ -1,0 +1,54 @@
+input:
+  mode: multi
+  files: []
+  auto_discover:
+    enabled: true
+    dir: data/aliyun_bailian_20260618
+    pattern: ddc_predictions_model-*_variant-*_*.csv
+    recursive: false
+    # name | mtime
+    sort: mtime
+    # Convert filename to model id: ddc_predictions_model-<model>_variant-<variant>_<ts>.csv
+    model_from_filename: true
+
+columns:
+  true_label: true_label
+  pred_label: pred_label
+  raw_output: raw_model_output
+
+analysis:
+  normalize_case: true
+  drop_empty_prediction: false
+  top_mismatch_k: 20
+
+coarse_mapping:
+  enabled: false
+  source: first_character
+  map:
+    A: SocialSciences
+    B: SocialSciences
+    C: SocialSciences
+    D: SocialSciences
+    E: SocialSciences
+    F: SocialSciences
+    G: Humanities
+    H: Humanities
+    I: Humanities
+    J: SocialSciences
+    K: SocialSciences
+    N: NaturalSciences
+    O: NaturalSciences
+    P: NaturalSciences
+    Q: NaturalSciences
+    R: NaturalSciences
+    S: NaturalSciences
+    T: NaturalSciences
+    U: NaturalSciences
+    V: NaturalSciences
+    X: NaturalSciences
+    Z: SocialSciences
+
+output:
+  report_dir: outputs/reports
+  comparison_file: model_comparison.csv
+  mismatch_file: top_mismatches.csv

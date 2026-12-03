@@ -1,0 +1,77 @@
+# Unified ML baseline config with selectable profiles.
+# Use profile via CLI:
+#   llm-book-classify-verify --task train-ml --config configs/train_ml_baselines_profiles.yaml --profile fine_3digit
+# or workflow script:
+#   python scripts/workflows/run_train_ml_baselines.py --config configs/train_ml_baselines_profiles.yaml --profile smoke
+
+default_profile: coarse_bucket
+
+data:
+  csv: data/raw/cornell_filtered_plus5fields_nonempty.csv
+  target_label_col: ddc_bucket
+  # none | ddc_2digit | ddc_3digit | ddc_bucket
+  target_transform: none
+  isbn_col: isbn
+  dedup_by_normalized_isbn: true
+  max_rows: null
+
+split:
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 20260424
+
+baseline:
+  routes:
+    - route_text
+    - route_text_struct
+    - route_prior
+  variant_codes:
+    - T+P
+    - T+A
+    - T+S
+  models:
+    - nb
+    - lr
+    - svm
+
+output:
+  dir: "data/ml_baselines_profiles"
+  summary_file: ml_baseline_summary.md
+
+profiles:
+  coarse_bucket:
+    output:
+      summary_file: ml_baseline_summary.md
+
+  fine_2digit:
+    data:
+      target_label_col: ddc_raw
+      target_transform: ddc_2digit
+    output:
+      summary_file: ml_baseline_summary_fine_2digit.md
+
+  fine_3digit:
+    data:
+      target_label_col: ddc_raw
+      target_transform: ddc_3digit
+    output:
+      summary_file: ml_baseline_summary_fine_3digit.md
+
+  llm_sample:
+    data:
+      csv: data/sample/cornell_sample_equal_ddc_100_plus5fields.csv
+      target_label_col: ddc_bucket
+      target_transform: none
+    split:
+      validation_size: 0.2
+    output:
+      summary_file: ml_baseline_summary_llm_sample.md
+
+  smoke:
+    data:
+      max_rows: 2000
+    baseline:
+      variant_codes:
+        - T+A
+    output:
+      summary_file: ml_baseline_summary_smoke.md

@@ -1,0 +1,47 @@
+# Named API platform presets for DDC prediction runs.
+# Select one in a prediction config with:
+#   api:
+#     platform: tokenhub        # or qianwen / tokenhub_singapore / whu
+#     api_key_env: TOKENHUB_API_KEY   # optional override
+#     base_url: ...             # optional override
+#     thinking_param_style: thinking_type  # optional override
+#
+# Rules:
+# - API keys are site-specific: a Guangzhou key cannot be used on the Singapore site.
+# - Never put a real API key in this file or any config; use environment variables.
+# - thinking_param_style:
+#     enable_thinking -> extra_body.enable_thinking (legacy Qianwen style)
+#     thinking_type   -> extra_body.thinking.type (TokenHub standard style)
+#     none            -> send no thinking switch at all
+
+platforms:
+  qianwen:
+    label: qianwen
+    base_url: https://maas.qianwenaiapi.com/compatible-mode/v1
+    api_key_env: DASHSCOPE_API_KEY
+    thinking_param_style: enable_thinking
+
+  tokenhub:
+    label: tokenhub
+    # Guangzhou (mainland China) site. Alternate host seen in platform docs:
+    # https://tokenhub.tencentcloudmaas.com/v1
+    base_url: https://tokenhub.tencentmaas.com/v1
+    api_key_env: TOKENHUB_API_KEY
+    thinking_param_style: thinking_type
+
+  tokenhub_singapore:
+    label: tokenhub-sg
+    base_url: https://tokenhub-intl.tencentmaas.com/v1
+    api_key_env: TOKENHUB_API_KEY_SG
+    thinking_param_style: thinking_type
+
+  # Wuhan University MaaS. Multiple personal keys are read from a local JSON
+  # pool; empty slots are ignored and keys rotate on quota/auth failures.
+  # The pool path is supplied via WHU_API_KEY_POOL_FILE so no local path is
+  # stored in this public config. If no pool is configured, WHU_API_KEY is used.
+  whu:
+    label: whu
+    base_url: https://maas.whu.edu.cn/v1
+    api_key_env: WHU_API_KEY
+    api_key_pool_file: "env:WHU_API_KEY_POOL_FILE"
+    thinking_param_style: none

@@ -1,0 +1,32 @@
+# ML baseline for fair comparison with LLM routes (2026-12-02).
+# Same 1,000 books as LLM/agent routes, 3-digit DDC, pure text only.
+data:
+  csv: data/raw/cornell_filtered_plus5fields_nonempty.csv
+  target_label_col: ddc_raw
+  target_transform: ddc_3digit
+  test_csv: data/sample/cornell_sample_equal_ddc_100_plus5fields.csv
+  exclude_test_ids: true
+  record_id_col: record_id
+  isbn_col: isbn
+  dedup_by_normalized_isbn: true
+  max_rows: null
+
+split:
+  # No inner split: external test set is used, and no tuning is performed.
+  test_size: 0.0
+  validation_size: 0.0
+  random_state: 20260424
+
+baseline:
+  routes:
+    - route_text
+  variant_codes:
+    - T
+  models:
+    - nb
+    - lr
+    - svm
+
+output:
+  dir: data/ml_baseline_20261202
+  summary_file: ml_baseline_summary_fine3_compare.md

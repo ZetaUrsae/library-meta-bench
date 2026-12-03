@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cornell-library-metadata-lab"
+version = "0.1.0"
+description = "Research toolkit for multi-track analysis of Cornell University Library bibliographic metadata"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Research Team" }
+]
+dependencies = [
+  "pandas>=2.1",
+  "numpy>=1.26",
+  "scikit-learn>=1.4",
+  "matplotlib>=3.8",
+  "pyyaml>=6.0",
+  "openai>=1.0",
+  "tqdm>=4.66"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5"
+]
+
+[project.scripts]
+cornell-library-metadata-lab = "llm_book_classify_verify.cli:main"
+llm-book-classify-verify = "llm_book_classify_verify.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

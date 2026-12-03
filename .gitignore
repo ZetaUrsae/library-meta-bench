@@ -1,0 +1,66 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+outputs/reports/*.csv
+outputs/figures/*.png
+
+# Local secrets and environment
+.env
+.env.*
+*.lock
+
+# Internal workspace files
+.workbuddy/
+trash/
+.cleanup_ml_*.json
+.vscode/
+
+# Internal documents
+docs/HANDOFF_PROMPT.md
+docs/RESEARCH_STATUS_20261202.md
+docs/TOKENHUB_RUN_LOG_20261203.md
+docs/WHU_MAAS_MODEL_CATALOG_20261203.md
+docs/DIM_METADATA_ANALYZABILITY_PAPER_BLUEPRINT.md
+docs/RESOURCE_VISIBILITY_PAPER_DRAFT.md
+docs/LITERATURE_REVIEW_ALTERNATIVE_THEMES.md
+
+# Large data and third-party PDFs
+data/
+reference/*.pdf
+outputs/reports/paper_metadata_analyzability_summary.md
+outputs/reports/ssci_readiness_assessment.md
+outputs/reports/visibility_*/
+outputs/reports/ssci_*.json
+outputs/figures/
+
+# Debug, smoke, retry and retired configs
+configs/pathcheck_*.yaml
+configs/*smoketest*.yaml
+configs/*retry*.yaml
+configs/*debug*.yaml
+configs/predict_ddc_test*.yaml
+configs/predict_ddc_tokenhub*.yaml
+configs/predict_ddc_formal_*.yaml
+configs/_retired/
+configs/visibility_analysis_june_2026.yaml
+
+# Defensive key-file patterns
+secrets/
+*.keys.json
+
+# Keep public repo limited to the active DDC main line
+configs/resource_visibility_manual_queries.csv
+scripts/README.md
+scripts/data_profiling/
+scripts/data_quality/
+scripts/data_sampling/
+scripts/experiments/
+scripts/workflows/generate_ssci_paper_docx.py
+scripts/workflows/streaming_full_corpus_analysis.py
+scripts/model_analysis/analyze_api_model_score_granularity.py
+scripts/model_analysis/build_paper_metadata_analyzability_assets.py
+scripts/model_analysis/compare_api_model_score_runs.py
+scripts/model_analysis/compare_full_rerun_outputs.py
+scripts/model_analysis/evaluate_resource_visibility.py

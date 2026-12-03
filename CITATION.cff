@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Cornell Library Metadata Lab"
+authors:
+  - name: "MizarAlcor"
+version: 0.1.0
+date-released: 2026-12-03
+url: "https://github.com/ZetaUrsae/library-meta-bench"
+repository-code: "https://github.com/ZetaUrsae/library-meta-bench"
+license: MIT
+abstract: "Reproducible workflows for Cornell Library bibliographic metadata, including a DDC benchmark for large language models and machine-learning baselines."
+keywords:
+  - library metadata
+  - Dewey Decimal Classification
+  - large language models
+  - benchmarking
+  - bibliographic data
