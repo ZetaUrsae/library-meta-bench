@@ -1,5 +1,7 @@
 # Cornell Library Metadata Lab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24774545.svg)](https://doi.org/10.5281/zenodo.24774545)
+
 [中文](#中文) · [English](#english)
 
 ## 中文

@@ -5,13 +5,13 @@
 - 作者：MizarAlcor（GitHub name / 展示名）
 - 项目名称：Cornell Library Metadata Lab
 - 年份：2026
-- 版本：v0.1.0
+- 版本：v0.1.1
 - 仓库 URL：https://github.com/ZetaUrsae/library-meta-bench
-- DOI：暂未分配；发布 release 后可通过 Zenodo 获取
+- DOI：[10.5281/zenodo.24774545](https://doi.org/10.5281/zenodo.24774545)
 
 引用示例：
 
-> MizarAlcor. *Cornell Library Metadata Lab*, v0.1.0. 2026. https://github.com/ZetaUrsae/library-meta-bench
+> MizarAlcor. *Cornell Library Metadata Lab*, v0.1.1. 2026. DOI: 10.5281/zenodo.24774545
 
 ## 相关论文
 
